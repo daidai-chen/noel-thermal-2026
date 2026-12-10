@@ -1,0 +1,2427 @@
+:root {
+  --bg-workbench: #141518;
+  --paper-bg: #f7f5f0;
+  --ink-charcoal: #222326;
+  --ink-muted: rgba(34, 35, 38, 0.58);
+  --accent-red: #e03b24;
+  --accent-gold: #e6b95c;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'PingFang SC',
+    'Hiragino Sans GB', monospace;
+  --font-body: 'PingFang SC', 'Hiragino Sans GB', 'JetBrains Mono', 'SF Mono',
+    -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC',
+    'New York', 'Iowan Old Style', Georgia, serif;
+  --font-signature: 'Kaiti SC', 'STKaiti', 'KaiTi', 'Baskerville',
+    'Palatino Linotype', 'Songti SC', Georgia, serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  background-color: var(--bg-workbench);
+  color: #f4f2ec;
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+  font-family: inherit;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+/* ============================================================
+   Workbench Canvas (Dark Matte Desk + Subtle Radial Glow)
+   ============================================================ */
+
+.workbench {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #141518;
+  padding-top: calc(var(--safe-top) + 10px);
+  padding-bottom: calc(var(--safe-bottom) + 12px);
+  padding-left: calc(var(--safe-left) + 14px);
+  padding-right: calc(var(--safe-right) + 14px);
+}
+
+.workbench-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 72% 48% at 50% 18%,
+    rgba(255, 241, 224, 0.065) 0%,
+    rgba(255, 241, 224, 0.018) 48%,
+    rgba(20, 21, 24, 0) 100%
+  );
+  transition: opacity 400ms ease;
+}
+
+.workbench.theme-bg-vintage-red .workbench-glow {
+  background: radial-gradient(
+    ellipse 70% 48% at 50% 18%,
+    rgba(212, 68, 56, 0.085) 0%,
+    rgba(212, 68, 56, 0.02) 48%,
+    rgba(20, 21, 24, 0) 100%
+  );
+}
+
+.workbench-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.14) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at 50% 35%, #000 10%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 35%, #000 10%, transparent 78%);
+}
+
+/* Soft cinematic radial vignette framing the snowy winter night */
+.workbench-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 76% 68% at 50% 42%,
+    rgba(10, 11, 14, 0) 36%,
+    rgba(9, 10, 13, 0.34) 74%,
+    rgba(6, 7, 10, 0.72) 100%
+  );
+}
+
+/* ============================================================
+   Winter Night Depth-of-Field Snowfall + Corner Crystals
+   ============================================================ */
+
+.snow-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snow-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.snow-crystals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snow-crystal {
+  position: absolute;
+  color: #e9eff8;
+  pointer-events: none;
+  will-change: transform;
+  animation: crystal-spin 56s linear infinite;
+}
+
+.snow-crystal.is-reverse {
+  animation-direction: reverse;
+}
+
+.snow-crystal--tl {
+  top: calc(var(--safe-top) + 46px);
+  left: -10px;
+}
+
+.snow-crystal--tr {
+  top: calc(var(--safe-top) + 60px);
+  right: -6px;
+}
+
+.snow-crystal--ml {
+  top: 46%;
+  left: -12px;
+}
+
+.snow-crystal--mr {
+  top: 52%;
+  right: -14px;
+}
+
+.snow-crystal--bl {
+  bottom: calc(var(--safe-bottom) + 126px);
+  left: 6px;
+}
+
+.snow-crystal--br {
+  bottom: calc(var(--safe-bottom) + 118px);
+  right: 4px;
+}
+
+/* ============================================================
+   Top Controls: Right-Aligned Circular Audio Toggle Only
+   ============================================================ */
+
+.top-controls {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  max-width: 392px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.audio-toggle {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(244, 242, 236, 0.8);
+  background: rgba(34, 36, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+  flex-shrink: 0;
+}
+
+.audio-toggle:active {
+  transform: scale(0.92);
+}
+
+.audio-toggle.is-live {
+  color: #fff8ea;
+  border-color: rgba(245, 198, 99, 0.45);
+  background: rgba(42, 38, 34, 0.76);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42),
+    0 0 14px rgba(245, 198, 99, 0.16),
+    inset 0 1px 0 rgba(255, 238, 194, 0.26);
+}
+
+.audio-toggle__ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(245, 198, 99, 0.55);
+  pointer-events: none;
+  animation: audioPulseRing 2.4s ease-out infinite;
+}
+
+.audio-toggle__led {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 5.5px;
+  height: 5.5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.audio-toggle.is-live .audio-toggle__led {
+  background: #f5c663;
+  box-shadow: 0 0 7px rgba(245, 198, 99, 0.95);
+}
+
+/* ============================================================
+   Center Stage & Printer Hardware Chassis
+   ============================================================ */
+
+.stage-center {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 376px;
+  padding: 13px 12px 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.printer-unit {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.printer-head-wrap {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* --- Locked Vintage Christmas Red Hardware Theme --- */
+.printer-unit.theme-vintage-red {
+  --chassis-top: #ad312b;
+  --chassis-mid: #942420;
+  --chassis-bottom: #741916;
+  --chassis-border: rgba(255, 224, 214, 0.25);
+  --chassis-ink: #f5efe4;
+  --chassis-sub: rgba(245, 239, 228, 0.7);
+  --vent-dot: rgba(58, 10, 8, 0.68);
+  --vent-highlight: rgba(255, 210, 200, 0.18);
+  --panel-bg: #1b1313;
+  --panel-border: rgba(255, 235, 225, 0.16);
+  --well-bg: #611512;
+  --slot-lip: #55120f;
+}
+
+.printer-chassis {
+  position: relative;
+  z-index: 12;
+  width: 100%;
+  border-radius: 18px 18px 14px 14px;
+  padding: 13px 16px 12px;
+  background: linear-gradient(
+    180deg,
+    var(--chassis-top) 0%,
+    var(--chassis-mid) 58%,
+    var(--chassis-bottom) 100%
+  );
+  border: 1px solid var(--chassis-border);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.62),
+    0 6px 14px rgba(0, 0, 0, 0.42),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: background 280ms ease, border-color 280ms ease;
+}
+
+/* Tactile bead-blasted ABS / metal micro-noise overlay */
+.printer-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.065;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.printer-chamfer {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 20%,
+    rgba(255, 255, 255, 0.55) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.printer-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 11px;
+}
+
+.printer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.printer-brand__model {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--chassis-ink);
+  line-height: 1.1;
+}
+
+.printer-brand__sub {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--chassis-sub);
+}
+
+/* Braun Dieter Rams dot vent matrix */
+.printer-vent {
+  display: grid;
+  grid-template-columns: repeat(6, 4px);
+  grid-template-rows: repeat(3, 4px);
+  gap: 3.5px;
+}
+
+.printer-vent__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--vent-dot);
+  box-shadow: 0 0.75px 0 var(--vent-highlight);
+}
+
+/* Middle deck: Status Window + Physical Red PRINT Button */
+.printer-deck {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.printer-status-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  border-radius: 9px;
+  padding: 0 11px;
+  background: linear-gradient(180deg, #131417 0%, var(--panel-bg) 100%);
+  border: 1px solid var(--panel-border);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.printer-led-bezel {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0b0c0e;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.printer-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #53d783;
+}
+
+.printer-led.is-standby {
+  background: #5ee38f;
+  box-shadow: 0 0 8px rgba(94, 227, 143, 0.8);
+  animation: led-breathe 2.6s ease-in-out infinite;
+}
+
+.printer-led.is-incoming {
+  background: #f5c258;
+  box-shadow: 0 0 10px rgba(245, 194, 88, 0.95);
+  animation: led-pulse-fast 1.25s ease-in-out infinite;
+}
+
+.printer-led.is-printing {
+  background: #ff5b36;
+  box-shadow: 0 0 10px rgba(255, 91, 54, 0.95);
+  animation: led-strobe 0.26s steps(2, end) infinite;
+}
+
+.printer-led.is-ready-tear {
+  background: #66e6c8;
+  box-shadow: 0 0 9px rgba(102, 230, 200, 0.9);
+  animation: led-pulse-fast 1s ease-in-out infinite;
+}
+
+.printer-led.is-done {
+  background: rgba(244, 242, 236, 0.45);
+  box-shadow: 0 0 4px rgba(244, 242, 236, 0.3);
+}
+
+.printer-readout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.printer-readout__eyebrow {
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: rgba(244, 242, 236, 0.4);
+  line-height: 1;
+}
+
+.printer-readout__value {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(244, 242, 236, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-body);
+}
+
+.printer-readout__value.is-gold {
+  color: #f5c663;
+}
+
+/* Tactile Red Physical PRINT Keycap */
+.printer-button-well {
+  padding: 4px;
+  border-radius: 11px;
+  background: var(--well-bg);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.printer-btn {
+  position: relative;
+  display: block;
+  min-width: 98px;
+  height: 40px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f25138 0%, #db3520 55%, #bf2614 100%);
+  box-shadow: 0 4px 0 #81170c,
+    0 6px 12px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 214, 204, 0.55);
+  transform: translateY(-2px);
+  transition: transform 75ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 75ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 140ms ease;
+}
+
+.printer-btn.is-pressed,
+.printer-btn:active:not(:disabled) {
+  transform: translateY(1.5px);
+  box-shadow: 0 1px 0 #81170c,
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.printer-btn.is-busy {
+  filter: brightness(0.86);
+  transform: translateY(1px);
+  box-shadow: 0 1.5px 0 #81170c,
+    0 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.printer-btn__cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 12px;
+  gap: 1px;
+}
+
+.printer-btn__main {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fff8f5;
+  line-height: 1.1;
+  text-shadow: 0 -0.5px 0 rgba(0, 0, 0, 0.35);
+}
+
+.printer-btn__hint {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 500;
+  color: rgba(255, 240, 235, 0.86);
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+/* Deep Paper Exit Slot */
+.printer-slot-bezel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.printer-slot-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--chassis-sub);
+  padding: 0 4px;
+}
+
+.printer-slot {
+  position: relative;
+  height: 14px;
+  border-radius: 6px;
+  background: #090a0c;
+  border: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 5px 8px rgba(0, 0, 0, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.printer-slot__depth {
+  position: absolute;
+  inset: 2px 6px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #000000 0%, #141519 100%);
+}
+
+/* Subtle metallic serrated cutter bar inside slot */
+.printer-slot__teeth {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 3px;
+  opacity: 0.38;
+  background-image: linear-gradient(135deg, #c6cbd2 25%, transparent 25%),
+    linear-gradient(225deg, #c6cbd2 25%, transparent 25%);
+  background-position: 0 0;
+  background-size: 6px 3px;
+}
+
+/* ============================================================
+   Receipt Paper Bay & Thermal Paper Stock
+   ============================================================ */
+
+.printer-paper-bay {
+  position: relative;
+  z-index: 8;
+  width: 86%;
+  max-width: 312px;
+  margin-top: -8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.paper-viewport {
+  position: relative;
+  width: calc(100% + 28px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  /* Extra side & bottom space so paper drop-shadow and 16px torn drop never clip */
+  padding: 0 14px 36px;
+  margin: 0 -14px;
+  touch-action: none;
+}
+
+.paper-viewport.is-torn {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+
+.paper-viewport.is-torn::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- Standby Paper Stub --- */
+.receipt-stub {
+  position: relative;
+  width: 100%;
+  padding: 18px 16px 14px;
+  background-color: var(--paper-bg);
+  color: var(--ink-charcoal);
+  text-align: center;
+  cursor: grab;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.48));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  background-image: linear-gradient(
+    90deg,
+    rgba(28, 24, 18, 0.085) 0%,
+    transparent 6%,
+    transparent 94%,
+    rgba(28, 24, 18, 0.095) 100%
+  );
+}
+
+.receipt-stub:active {
+  cursor: grabbing;
+  transition: none;
+}
+
+/* Bottom serrated edge drawn purely with CSS radial-gradient */
+.receipt-stub::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 6px;
+  background-image: radial-gradient(
+    circle at 6px 6px,
+    transparent 0,
+    transparent 4.3px,
+    var(--paper-bg) 4.7px
+  );
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+}
+
+.receipt-stub__grain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.24) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.receipt-stub__lines {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 9px;
+  opacity: 0.26;
+}
+
+.receipt-stub__lines span {
+  width: 34px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--ink-charcoal);
+}
+
+.receipt-stub__label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-charcoal);
+}
+
+.receipt-stub__sub {
+  margin: 5px 0 0;
+  font-family: var(--font-body);
+  font-size: 10px;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  animation: gentle-bob 2.2s ease-in-out infinite;
+}
+
+/* Tiny torn paper stub staying inside the printer mouth after tearing */
+.receipt-top-remnant {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 7px;
+  background: var(--paper-bg);
+  background-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.36) 0%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+.receipt-top-remnant.is-visible {
+  opacity: 1;
+}
+
+.receipt-top-remnant::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 5px;
+  background-image: radial-gradient(
+    circle at 6px 5px,
+    transparent 0,
+    transparent 4px,
+    var(--paper-bg) 4.4px
+  );
+  background-size: 12px 5px;
+  background-repeat: repeat-x;
+}
+
+/* --- Full Thermal Receipt Sheet --- */
+.receipt-sheet {
+  position: relative;
+  width: 100%;
+  background-color: var(--paper-bg);
+  color: var(--ink-charcoal);
+  transform-origin: top center;
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.5));
+  will-change: transform;
+}
+
+/* Stepper motor crisp stepped easing during printing */
+.receipt-sheet.is-printing {
+  transition: transform 195ms cubic-bezier(0.22, 0.88, 0.34, 1);
+}
+
+.receipt-sheet.is-printed {
+  transition: transform 140ms ease-out;
+  cursor: ew-resize;
+}
+
+/* Spring 16px drop when torn off along the dashed line */
+.receipt-sheet.is-torn {
+  transition: transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 320ms ease;
+  filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.62));
+}
+
+/* Top serrated edge drawn with CSS radial-gradient (revealed when torn) */
+.receipt-sheet.is-torn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 6px;
+  background-image: radial-gradient(
+    circle at 6px 0,
+    transparent 0,
+    transparent 4.3px,
+    var(--paper-bg) 4.7px
+  );
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+}
+
+/* Bottom serrated edge drawn with CSS radial-gradient */
+.receipt-sheet::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 6px;
+  background-image: radial-gradient(
+    circle at 6px 6px,
+    transparent 0,
+    transparent 4.3px,
+    var(--paper-bg) 4.7px
+  );
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+}
+
+/* 3D rolled thermal paper side edge shading */
+.receipt-sheet__side-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+      90deg,
+      rgba(26, 22, 16, 0.095) 0%,
+      rgba(26, 22, 16, 0) 6.5%,
+      rgba(26, 22, 16, 0) 93.5%,
+      rgba(26, 22, 16, 0.1) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.16) 0%,
+      rgba(0, 0, 0, 0) 14px
+    );
+}
+
+.receipt-sheet.is-torn .receipt-sheet__side-shadow {
+  background: linear-gradient(
+    90deg,
+    rgba(26, 22, 16, 0.095) 0%,
+    rgba(26, 22, 16, 0) 6.5%,
+    rgba(26, 22, 16, 0) 93.5%,
+    rgba(26, 22, 16, 0.1) 100%
+  );
+}
+
+/* Slim top cut-seam indicator only (never overlaps top receipt date/serial) */
+.tear-zone--top {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  padding: 0 12px;
+  pointer-events: none;
+}
+
+.tear-zone__dashes {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(34, 35, 38, 0.42) 0 5px,
+    transparent 5px 10px
+  );
+  overflow: hidden;
+}
+
+.tear-zone__cut-progress {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-red);
+  transform-origin: left center;
+}
+
+.tear-zone__cut-progress.is-rtl {
+  transform-origin: right center;
+}
+
+.tear-zone__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(224, 59, 36, 0.1);
+  border: 1px solid rgba(224, 59, 36, 0.25);
+  color: #b52614;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  animation: tear-nudge 1.9s ease-in-out infinite;
+}
+
+.tear-zone__scissors {
+  font-size: 11px;
+}
+
+.tear-zone__arrows {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* Receipt Typography Layout */
+.receipt-body {
+  position: relative;
+  z-index: 2;
+  padding: 15px 18px 14px;
+}
+
+/* Thermal heat-developing ink fade */
+.receipt-section {
+  opacity: 0.1;
+  filter: blur(0.65px);
+  transition: opacity 280ms ease-out, filter 320ms ease-out;
+}
+
+.receipt-section.is-inked {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.receipt-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.receipt-serial {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-charcoal);
+}
+
+.receipt-divider {
+  border: none;
+  border-top: 1px dashed rgba(34, 35, 38, 0.28);
+  margin: 9px 0;
+}
+
+.receipt-tree-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 3px 0;
+}
+
+.pixel-tree-svg {
+  width: 78px;
+  height: auto;
+  display: block;
+}
+
+.receipt-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.receipt-to {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.receipt-key {
+  font-family: 'Baskerville', 'New York', Georgia, serif;
+  font-style: italic;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.receipt-val {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--ink-charcoal);
+  word-break: break-word;
+}
+
+.receipt-message {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.72;
+  color: #1f2024;
+  letter-spacing: 0.04em;
+  word-break: break-word;
+}
+
+.receipt-from {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 2px;
+}
+
+.receipt-from__dash {
+  width: 18px;
+  height: 1px;
+  background: rgba(34, 35, 38, 0.36);
+  flex-shrink: 0;
+}
+
+.receipt-from__prefix {
+  font-family: 'Baskerville', 'New York', Georgia, serif;
+  font-style: italic;
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: rgba(34, 35, 38, 0.52);
+}
+
+.receipt-from__name {
+  font-family: var(--font-signature);
+  font-style: italic;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-charcoal);
+  line-height: 1.2;
+  border-bottom: 1px solid rgba(34, 35, 38, 0.24);
+  padding-bottom: 1px;
+}
+
+/* Winter Mood Prescription Box */
+.receipt-fortune {
+  margin-top: 10px;
+  border: 1px solid rgba(34, 35, 38, 0.82);
+}
+
+.receipt-fortune__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 8px;
+  background: var(--ink-charcoal);
+  color: var(--paper-bg);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.receipt-fortune__head span:last-child {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+.receipt-fortune__text {
+  margin: 0;
+  padding: 7px 9px;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  line-height: 1.56;
+  letter-spacing: 0.025em;
+  color: rgba(34, 35, 38, 0.9);
+}
+
+/* Barcode & Bottom Dashed Tear Line */
+.receipt-footer {
+  margin-top: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.receipt-barcode-svg {
+  width: 92%;
+  height: 30px;
+  display: block;
+}
+
+.receipt-barcode-digits {
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.receipt-bottom-tear {
+  width: 100%;
+  margin-top: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.receipt-bottom-tear__track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(34, 35, 38, 0.34) 0 5px,
+    transparent 5px 10px
+  );
+  overflow: hidden;
+}
+
+.receipt-bottom-tear__progress {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-red);
+  transform-origin: left center;
+  transition: transform 45ms linear;
+}
+
+.receipt-bottom-tear__progress.is-rtl {
+  transform-origin: right center;
+}
+
+.receipt-bottom-tear__text {
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  color: rgba(34, 35, 38, 0.48);
+  white-space: nowrap;
+}
+
+.receipt-bottom-tear.is-active .receipt-bottom-tear__text {
+  font-family: var(--font-body);
+  color: #b52614;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(224, 59, 36, 0.09);
+  border: 1px solid rgba(224, 59, 36, 0.24);
+  animation: tear-nudge 1.9s ease-in-out infinite;
+}
+
+.receipt-bottom-tear.is-tearing .receipt-bottom-tear__text {
+  background: rgba(224, 59, 36, 0.16);
+  border-color: rgba(224, 59, 36, 0.48);
+  animation: none;
+}
+
+/* ============================================================
+   Bottom Contextual Action Dock
+   ============================================================ */
+
+.action-dock {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  max-width: 372px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding-top: 6px;
+}
+
+.action-dock.is-torn {
+  animation: dock-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dock-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 9999px;
+  background: rgba(24, 26, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  backdrop-filter: blur(24px) saturate(1.45);
+  -webkit-backdrop-filter: blur(24px) saturate(1.45);
+  box-shadow: 0 8px 24px rgba(14, 18, 28, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 140ms ease,
+    opacity 180ms ease;
+}
+
+.dock-pill:active:not(:disabled) {
+  transform: scale(0.96);
+  filter: brightness(0.9);
+}
+
+.dock-pill:disabled {
+  opacity: 0.45;
+}
+
+.dock-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  box-shadow: 0 0 6px rgba(224, 59, 36, 0.8);
+}
+
+/* ============================================================
+   Physical Slide-to-Tear Track Control (Classic Mechanical Slider)
+   ============================================================ */
+
+.slide-tear {
+  position: relative;
+  width: min(100%, 306px);
+  height: 48px;
+  border-radius: 999px;
+  padding: 4px;
+  background: linear-gradient(
+    180deg,
+    rgba(96, 17, 14, 0.92) 0%,
+    rgba(132, 26, 21, 0.88) 100%
+  );
+  border: 1px solid rgba(255, 220, 206, 0.26);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: inset 0 2.5px 7px rgba(24, 3, 2, 0.62),
+    inset 0 -1px 0 rgba(255, 216, 204, 0.2),
+    0 10px 26px rgba(34, 10, 8, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  animation: dock-rise 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.slide-tear.is-armed {
+  border-color: rgba(245, 198, 99, 0.62);
+  box-shadow: inset 0 2.5px 7px rgba(24, 3, 2, 0.56),
+    0 0 18px rgba(245, 198, 99, 0.3),
+    0 10px 26px rgba(34, 10, 8, 0.38);
+}
+
+.slide-tear__fill {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(245, 198, 99, 0.22) 0%,
+    rgba(245, 198, 99, 0.44) 100%
+  );
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+
+.slide-tear__label {
+  position: relative;
+  z-index: 1;
+  padding-left: 34px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 232, 224, 0.52) 0%,
+    rgba(255, 232, 224, 0.52) 34%,
+    #fffaf2 50%,
+    rgba(255, 232, 224, 0.52) 66%,
+    rgba(255, 232, 224, 0.52) 100%
+  );
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shimmerSlide 2.2s linear infinite;
+  transition: opacity 120ms ease;
+}
+
+.slide-tear__label.is-armed {
+  padding-left: 0;
+  padding-right: 40px;
+  background: none;
+  color: #ffe8a8;
+  animation: none;
+}
+
+.slide-tear__thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 2;
+  width: 52px;
+  height: 40px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8f1d18;
+  background: linear-gradient(180deg, #fffdf9 0%, #f5ebd8 58%, #e4d4b7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 3px 9px rgba(24, 6, 4, 0.46),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(138, 108, 66, 0.25);
+  cursor: grab;
+  will-change: transform;
+  /* Spring rebound when released below 75% threshold */
+  transition: transform 420ms cubic-bezier(0.34, 1.48, 0.64, 1),
+    box-shadow 150ms ease;
+}
+
+.slide-tear__thumb.is-dragging {
+  cursor: grabbing;
+  transition: none;
+  box-shadow: 0 4px 12px rgba(24, 6, 4, 0.52),
+    0 0 0 3px rgba(245, 198, 99, 0.34),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dock-btn {
+  min-height: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 140ms ease,
+    background-color 160ms ease;
+}
+
+.dock-btn:active:not(:disabled) {
+  transform: scale(0.96);
+  filter: brightness(0.9);
+}
+
+.dock-btn--primary {
+  flex: 0 0 auto;
+  min-width: 102px;
+  padding: 0 22px;
+  background: linear-gradient(180deg, #d8372c 0%, #b5211b 100%);
+  border: 1px solid rgba(255, 224, 218, 0.3);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(145, 24, 18, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.dock-btn--secondary {
+  flex: 1 1 0;
+  padding: 0 18px;
+  background: rgba(24, 26, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  backdrop-filter: blur(24px) saturate(1.45);
+  -webkit-backdrop-filter: blur(24px) saturate(1.45);
+  box-shadow: 0 8px 22px rgba(15, 18, 26, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.dock-btn--icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: rgba(24, 26, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  backdrop-filter: blur(24px) saturate(1.45);
+  -webkit-backdrop-filter: blur(24px) saturate(1.45);
+  box-shadow: 0 8px 22px rgba(15, 18, 26, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* ============================================================
+   Minimalist Frosted Glass Bottom Sheet (Customize Next)
+   ============================================================ */
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(10, 11, 14, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade-in 180ms ease;
+}
+
+.customize-sheet {
+  width: 100%;
+  max-width: 440px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  border-radius: 22px 22px 0 0;
+  padding: 10px 20px calc(var(--safe-bottom) + 20px);
+  background: rgba(26, 28, 33, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.65);
+  animation: sheet-up 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-handle {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  margin: 0 auto 14px;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.sheet-eyebrow {
+  margin: 0 0 3px;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: rgba(244, 242, 236, 0.45);
+}
+
+.sheet-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  color: #f7f5f0;
+}
+
+.sheet-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(244, 242, 236, 0.78);
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sheet-row-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field__label {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(244, 242, 236, 0.68);
+}
+
+.field__tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field__inspire-btn {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  color: rgba(247, 245, 240, 0.85);
+}
+
+.field__counter {
+  font-size: 11px;
+  color: rgba(244, 242, 236, 0.45);
+}
+
+.field__counter.is-over {
+  color: #ff6954;
+}
+
+/* 16px font size prevents iOS Safari automatic zoom on input focus */
+.field__input,
+.field__textarea {
+  width: 100%;
+  border-radius: 11px;
+  padding: 10px 12px;
+  background: rgba(12, 13, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f7f5f0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.field__input::placeholder,
+.field__textarea::placeholder {
+  color: rgba(244, 242, 236, 0.3);
+  font-size: 14px;
+}
+
+.field__input:focus,
+.field__textarea:focus {
+  border-color: rgba(247, 245, 240, 0.45);
+  background: rgba(12, 13, 16, 0.9);
+}
+
+.field__textarea {
+  resize: none;
+}
+
+.sheet-themes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sheet-theme-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(244, 242, 236, 0.72);
+  font-family: var(--font-body);
+  font-size: 12px;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.sheet-theme-card.is-active {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(247, 245, 240, 0.55);
+  color: #f7f5f0;
+}
+
+.sheet-theme-card__swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sheet-submit {
+  margin-top: 4px;
+  height: 48px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #dc372c 0%, #b5211b 100%);
+  border: 1px solid rgba(255, 224, 218, 0.3);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px rgba(181, 33, 27, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease;
+}
+
+.sheet-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.sheet-submit:disabled {
+  opacity: 0.42;
+}
+
+/* ============================================================
+   High-Res Poster Preview Modal (iOS & WeChat Long-Press Save)
+   ============================================================ */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(10, 11, 14, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--safe-top) + 18px) 18px calc(var(--safe-bottom) + 18px);
+  animation: fade-in 180ms ease;
+}
+
+.poster-modal {
+  width: 100%;
+  max-width: 370px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 20px;
+  padding: 14px;
+  background: rgba(24, 26, 31, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+}
+
+.poster-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.poster-modal__meta {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(244, 242, 236, 0.6);
+}
+
+.poster-modal__stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  border-radius: 12px;
+  background: #0d0e11;
+  padding: 8px;
+}
+
+.poster-modal__img {
+  display: block;
+  width: 100%;
+  max-width: 290px;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
+  /* Enable native iOS Safari & WeChat long-press image saving */
+  -webkit-touch-callout: default;
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+.poster-modal__tip {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: rgba(244, 242, 236, 0.7);
+}
+
+.poster-modal__tip strong {
+  color: #f5c663;
+  font-weight: 600;
+}
+
+.poster-modal__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.poster-modal__actions .dock-btn {
+  flex: 1 1 0;
+}
+
+.poster-modal__actions .dock-btn--primary {
+  background: linear-gradient(180deg, #f7f5f0 0%, #e5e1d7 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  color: #191a1d;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* ============================================================
+   Hardware Toast Pill
+   ============================================================ */
+
+.toast-pill {
+  position: fixed;
+  top: calc(var(--safe-top) + 56px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  width: min(90vw, 344px);
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(24, 26, 31, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+  animation: toast-drop 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toast-pill.is-gold {
+  border-color: rgba(245, 198, 99, 0.42);
+}
+
+.toast-pill__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toast-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #6ee79a;
+  flex-shrink: 0;
+}
+
+.toast-pill.is-gold .toast-pill__dot {
+  background: #f5c663;
+  box-shadow: 0 0 8px rgba(245, 198, 99, 0.85);
+}
+
+.toast-pill__text {
+  flex: 1 1 auto;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.4;
+  color: #f7f5f0;
+}
+
+.toast-pill__close {
+  color: rgba(244, 242, 236, 0.6);
+  font-size: 12px;
+  padding: 2px 4px;
+}
+
+.toast-pill__url {
+  margin-top: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(10, 11, 14, 0.8);
+  color: #f5c663;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+}
+
+/* ============================================================
+   Printer Christmas Decorations (Strictly pointer-events: none)
+   ============================================================ */
+
+.printer-decor-back {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.garland-top {
+  position: absolute;
+  top: -22px;
+  left: -8px;
+  right: -8px;
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+.garland-top__branch {
+  height: 44px;
+  width: 42%;
+  flex-shrink: 0;
+}
+
+.garland-top__branch--center {
+  width: 46%;
+  margin: 0 -15%;
+  transform: translateY(-3px);
+}
+
+.garland-side-svg {
+  position: absolute;
+  top: 4px;
+  height: calc(100% - 14px);
+  width: 34px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.52));
+}
+
+.garland-side-svg--left {
+  left: -20px;
+}
+
+.garland-side-svg--right {
+  right: -20px;
+}
+
+/* Red & white striped candy cane peeking from lower-left side */
+.garland-candycane {
+  position: absolute;
+  left: -20px;
+  bottom: -14px;
+  width: 38px;
+  height: 54px;
+  transform: rotate(-34deg);
+  transform-origin: 70% 25%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.52));
+}
+
+/* Front rim layer: snow caps, berries, pinecones, bow & warm amber lights */
+.printer-decor-front {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+}
+
+.snow-cap {
+  position: absolute;
+  top: -7px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(10, 14, 22, 0.32));
+}
+
+.snow-cap--left {
+  left: 3px;
+  width: 72px;
+}
+
+.snow-cap--right {
+  right: 3px;
+  width: 68px;
+}
+
+.garland-berries {
+  position: absolute;
+  width: 24px;
+  height: 20px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.48));
+}
+
+.garland-berries--top-left {
+  top: -15px;
+  left: 24%;
+  transform: rotate(-10deg);
+}
+
+.garland-berries--top-right {
+  top: -14px;
+  right: 22%;
+  transform: rotate(14deg);
+}
+
+.garland-berries--side-right {
+  top: 62%;
+  right: -16px;
+  width: 22px;
+  transform: rotate(22deg);
+}
+
+.garland-pinecone {
+  position: absolute;
+  width: 21px;
+  height: 24px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
+.garland-pinecone--top {
+  top: -19px;
+  left: 55%;
+  transform: rotate(16deg);
+}
+
+.garland-pinecone--right {
+  top: 26%;
+  right: -16px;
+  width: 19px;
+  height: 22px;
+  transform: rotate(28deg);
+}
+
+.garland-bow {
+  position: absolute;
+  left: -21px;
+  top: 28%;
+  width: 40px;
+  height: 42px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.56));
+}
+
+.garland-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.garland-bulb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 38% 35%,
+    #fffdf5 0%,
+    #ffe39b 46%,
+    #f5a43b 100%
+  );
+  box-shadow: 0 0 5px 1.5px rgba(255, 224, 146, 0.92),
+    0 0 13px 4px rgba(255, 166, 62, 0.56),
+    0 0 22px 6px rgba(255, 130, 38, 0.22);
+  pointer-events: none;
+  will-change: opacity, transform;
+  animation: twinkle 3.1s ease-in-out infinite;
+}
+
+/* ============================================================
+   Bottom Layered Snowfield & Collectible Snowmen Group
+   (Above background snowfall/vignette, below receipt & bottom dock)
+   ============================================================ */
+
+.bottom-snowfield {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(172px + var(--safe-bottom));
+  z-index: 6;
+  pointer-events: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.snowfield-hills {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 112px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.snowfield-safe-fill {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: var(--safe-bottom);
+  flex-shrink: 0;
+  background: #eae7df;
+  pointer-events: none;
+}
+
+.snowfield-figurines {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 46px);
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 460px;
+  height: 108px;
+  pointer-events: none;
+}
+
+.snowman-slot {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.snowman-slot--left {
+  left: 8px;
+  bottom: 2px;
+  width: 68px;
+}
+
+.snowman-slot--right {
+  right: 4px;
+  bottom: 4px;
+  width: 108px;
+}
+
+.snowman-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 8px rgba(32, 46, 68, 0.18));
+}
+
+.snowman-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.snowman-sway--left {
+  animation: snowmanSway 5.4s ease-in-out infinite;
+}
+
+.snowman-sway--big {
+  animation: snowmanSway 6.0s ease-in-out -1.8s infinite;
+}
+
+.snowman-sway--small {
+  animation: snowmanSway 4.7s ease-in-out -0.7s infinite;
+}
+
+/* ============================================================
+   Animations & Compact Viewport Adaptations
+   ============================================================ */
+
+@keyframes snowmanSway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes shimmerSlide {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes audioPulseRing {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.95);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes crystal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes led-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes led-pulse-fast {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes led-strobe {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+@keyframes tear-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes dock-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-drop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* Compact phones (e.g. iPhone SE 667px height) */
+@media (max-height: 750px) {
+  .top-controls {
+    margin-bottom: 5px;
+  }
+
+  .stage-center {
+    padding-top: 11px;
+  }
+
+  .garland-top {
+    top: -18px;
+    height: 36px;
+  }
+
+  .garland-top__branch {
+    height: 36px;
+  }
+
+  .snow-cap--left {
+    width: 62px;
+  }
+
+  .snow-cap--right {
+    width: 58px;
+  }
+
+  .garland-bow {
+    width: 34px;
+    height: 36px;
+    left: -18px;
+  }
+
+  .garland-candycane {
+    width: 32px;
+    height: 46px;
+    left: -17px;
+    bottom: -11px;
+  }
+
+  .bottom-snowfield {
+    height: calc(146px + var(--safe-bottom));
+  }
+
+  .snowfield-hills {
+    height: 94px;
+  }
+
+  .snowfield-figurines {
+    bottom: calc(var(--safe-bottom) + 38px);
+    height: 96px;
+  }
+
+  .snowman-slot--left {
+    width: 58px;
+  }
+
+  .snowman-slot--right {
+    width: 92px;
+  }
+
+  .printer-chassis {
+    padding: 10px 14px 9px;
+  }
+
+  .printer-header {
+    margin-bottom: 7px;
+  }
+
+  .printer-deck {
+    margin-bottom: 7px;
+  }
+
+  .printer-status-panel {
+    height: 42px;
+  }
+
+  .printer-btn {
+    height: 36px;
+    min-width: 90px;
+  }
+
+  .receipt-body {
+    padding: 10px 15px 10px;
+  }
+
+  .receipt-divider {
+    margin: 6px 0;
+  }
+
+  .pixel-tree-svg {
+    width: 62px;
+  }
+
+  .receipt-message {
+    font-size: 12.5px;
+    line-height: 1.58;
+  }
+
+  .receipt-from__name {
+    font-size: 14px;
+  }
+
+  .receipt-fortune {
+    margin-top: 7px;
+  }
+
+  .receipt-fortune__text {
+    padding: 5px 7px;
+    font-size: 10.5px;
+    line-height: 1.38;
+  }
+
+  .receipt-footer {
+    margin-top: 7px;
+  }
+
+  .receipt-barcode-svg {
+    height: 24px;
+  }
+
+  .receipt-bottom-tear {
+    margin-top: 6px;
+  }
+}
+
+/* Extra-short screens (e.g. WeChat browser with top+bottom chrome bars ~610px) */
+@media (max-height: 650px) {
+  .pixel-tree-svg {
+    width: 52px;
+  }
+
+  .receipt-body {
+    padding: 8px 14px 8px;
+  }
+
+  .receipt-barcode-svg {
+    height: 20px;
+  }
+
+  .dock-btn {
+    min-height: 44px;
+    height: 44px;
+    font-size: 13.5px;
+  }
+}
+
+/* Honor system Reduce Transparency for Apple Liquid Glass controls */
+@media (prefers-reduced-transparency: reduce) {
+  .audio-toggle,
+  .dock-pill,
+  .dock-btn--secondary,
+  .dock-btn--icon {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #1c1e24;
+  }
+}
