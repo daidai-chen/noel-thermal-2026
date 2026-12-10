@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#281617" />
+      <stop offset="56%" stop-color="#17181C" />
+      <stop offset="100%" stop-color="#121417" />
+    </radialGradient>
+    <linearGradient id="chassisRed" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B8362F" />
+      <stop offset="55%" stop-color="#962420" />
+      <stop offset="100%" stop-color="#701714" />
+    </linearGradient>
+    <linearGradient id="printBtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4573E" />
+      <stop offset="100%" stop-color="#C42716" />
+    </linearGradient>
+    <linearGradient id="paperStock" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EAE6DC" />
+      <stop offset="8%" stop-color="#F7F5F0" />
+      <stop offset="92%" stop-color="#F7F5F0" />
+      <stop offset="100%" stop-color="#EAE6DC" />
+    </linearGradient>
+    <filter id="chassisShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.58" />
+    </filter>
+    <filter id="amberGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Night workbench full-bleed background (#121417) -->
+  <rect width="512" height="512" fill="url(#bgGlow)" />
+
+  <!-- Subtle falling snow dots -->
+  <g fill="#F5F3EE" opacity="0.28">
+    <circle cx="84" cy="96" r="4" />
+    <circle cx="426" cy="112" r="3.5" />
+    <circle cx="118" cy="404" r="3" />
+    <circle cx="404" cy="378" r="4.5" />
+    <circle cx="446" cy="242" r="2.5" />
+    <circle cx="68" cy="252" r="2.8" />
+  </g>
+
+  <!-- Festive pine boughs peeking cleanly behind top of printer -->
+  <g stroke-linecap="round">
+    <path d="M124 114 C168 82, 224 76, 256 86 C288 76, 344 82, 388 114" stroke="#183A29" stroke-width="26" />
+    <path d="M138 108 C182 82, 228 80, 256 88 C284 80, 330 82, 374 108" stroke="#285B40" stroke-width="15" />
+    <!-- Warm amber fairy bulbs -->
+    <g filter="url(#amberGlow)">
+      <circle cx="152" cy="96" r="6" fill="#FFE6A3" />
+      <circle cx="212" cy="84" r="6.5" fill="#F5C469" />
+      <circle cx="256" cy="82" r="7" fill="#FFF1C2" />
+      <circle cx="300" cy="84" r="6.5" fill="#F5C469" />
+      <circle cx="360" cy="96" r="6" fill="#FFE6A3" />
+    </g>
+    <!-- Red holly berries -->
+    <circle cx="182" cy="94" r="6.5" fill="#DC2E28" />
+    <circle cx="330" cy="94" r="6.5" fill="#DC2E28" />
+  </g>
+
+  <!-- Emerging serrated warm-white thermal receipt paper -->
+  <g filter="url(#chassisShadow)">
+    <path
+      d="M148 258 L364 258 L364 416 L350 426 L336 416 L322 426 L308 416 L294 426 L280 416 L266 426 L252 416 L238 426 L224 416 L210 426 L196 416 L182 426 L168 416 L154 426 L148 420 Z"
+      fill="url(#paperStock)"
+    />
+    <!-- Top slot shadow cast onto emerging paper -->
+    <rect x="148" y="258" width="216" height="16" fill="#000000" opacity="0.16" />
+
+    <!-- Crisp 1-bit pixel Christmas tree centered on receipt -->
+    <g fill="#222326" shape-rendering="crispEdges">
+      <!-- Star -->
+      <rect x="252" y="284" width="8" height="8" />
+      <rect x="244" y="292" width="24" height="8" />
+      <rect x="252" y="300" width="8" height="8" />
+      <!-- Upper canopy -->
+      <rect x="244" y="310" width="24" height="8" />
+      <rect x="236" y="318" width="40" height="8" />
+      <rect x="228" y="326" width="56" height="8" />
+      <!-- Middle canopy with 1-bit negative-space ornaments -->
+      <rect x="236" y="334" width="40" height="8" />
+      <rect x="220" y="342" width="24" height="8" />
+      <rect x="252" y="342" width="40" height="8" />
+      <rect x="212" y="350" width="88" height="8" />
+      <!-- Lower canopy -->
+      <rect x="220" y="358" width="40" height="8" />
+      <rect x="268" y="358" width="24" height="8" />
+      <rect x="204" y="366" width="104" height="8" />
+      <!-- Trunk -->
+      <rect x="248" y="374" width="16" height="12" />
+    </g>
+
+    <!-- Decorative micro barcode strip -->
+    <g fill="#222326" opacity="0.72">
+      <rect x="184" y="396" width="5" height="12" />
+      <rect x="193" y="396" width="2" height="12" />
+      <rect x="199" y="396" width="7" height="12" />
+      <rect x="211" y="396" width="3" height="12" />
+      <rect x="218" y="396" width="6" height="12" />
+      <rect x="228" y="396" width="2" height="12" />
+      <rect x="235" y="396" width="8" height="12" />
+      <rect x="247" y="396" width="3" height="12" />
+      <rect x="255" y="396" width="5" height="12" />
+      <rect x="265" y="396" width="2" height="12" />
+      <rect x="272" y="396" width="7" height="12" />
+      <rect x="283" y="396" width="4" height="12" />
+      <rect x="291" y="396" width="2" height="12" />
+      <rect x="298" y="396" width="6" height="12" />
+      <rect x="308" y="396" width="3" height="12" />
+      <rect x="316" y="396" width="7" height="12" />
+    </g>
+  </g>
+
+  <!-- Vintage Christmas Red NOEL-26 Thermal Printer Chassis -->
+  <g filter="url(#chassisShadow)">
+    <rect
+      x="96"
+      y="102"
+      width="320"
+      height="168"
+      rx="26"
+      fill="url(#chassisRed)"
+      stroke="#FFDCD2"
+      stroke-opacity="0.28"
+      stroke-width="2"
+    />
+    <!-- Top chamfer specular highlight -->
+    <line x1="126" y1="104" x2="386" y2="104" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Soft snow caps resting on top corners -->
+    <path
+      d="M104 120 C104 106, 118 98, 138 98 C154 98, 166 102, 178 108 C166 116, 152 114, 138 118 C124 122, 114 128, 104 120 Z"
+      fill="#F7F8FB"
+      opacity="0.94"
+    />
+    <path
+      d="M408 120 C408 106, 394 98, 374 98 C358 98, 346 102, 334 108 C346 116, 360 114, 374 118 C388 122, 398 128, 408 120 Z"
+      fill="#F7F8FB"
+      opacity="0.94"
+    />
+
+    <!-- Braun micro-dot vent matrix on top-right -->
+    <g fill="#420E0C" opacity="0.65">
+      <circle cx="332" cy="132" r="3.5" />
+      <circle cx="346" cy="132" r="3.5" />
+      <circle cx="360" cy="132" r="3.5" />
+      <circle cx="374" cy="132" r="3.5" />
+      <circle cx="332" cy="145" r="3.5" />
+      <circle cx="346" cy="145" r="3.5" />
+      <circle cx="360" cy="145" r="3.5" />
+      <circle cx="374" cy="145" r="3.5" />
+    </g>
+
+    <!-- Brand nameplate -->
+    <text
+      x="126"
+      y="144"
+      fill="#F6F0E4"
+      font-family="SF Mono, Menlo, monospace"
+      font-size="20"
+      font-weight="700"
+      letter-spacing="3"
+    >
+      NOEL-26
+    </text>
+
+    <!-- Dark OLED status display + glowing warm-gold LED -->
+    <rect x="124" y="164" width="166" height="54" rx="12" fill="#171111" stroke="#FFEAE2" stroke-opacity="0.16" stroke-width="1.5" />
+    <circle cx="148" cy="191" r="7" fill="#F5C663" filter="url(#amberGlow)" />
+    <rect x="168" y="182" width="72" height="5" rx="2.5" fill="#F5EFE4" opacity="0.55" />
+    <rect x="168" y="195" width="102" height="6" rx="3" fill="#F5C663" opacity="0.88" />
+
+    <!-- Tactile physical red PRINT button -->
+    <rect x="304" y="164" width="84" height="54" rx="14" fill="#5A1310" />
+    <rect x="309" y="167" width="74" height="44" rx="11" fill="url(#printBtn)" stroke="#FFD6CC" stroke-opacity="0.45" stroke-width="1.5" />
+    <circle cx="346" cy="189" r="9" fill="none" stroke="#FFF6F2" stroke-width="2.6" />
+
+    <!-- Recessed deep paper exit slot -->
+    <rect x="128" y="236" width="256" height="18" rx="9" fill="#0B0A0B" stroke="#FFE6DC" stroke-opacity="0.16" stroke-width="1.5" />
+    <rect x="142" y="242" width="228" height="8" rx="4" fill="#000000" />
+  </g>
+</svg>
